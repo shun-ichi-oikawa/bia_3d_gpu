@@ -12,7 +12,7 @@ A 3D hybrid Fortran/CUDA solver for gravitational and electrostatic $N$-body sim
 
 ### Repository Structure
 * **`bia/`**: Main Binary Interaction Approximation solver (`bia.f90`, `find_dXYUV_kernel.cu`, `bia-rkf.cu`, `invariance.cu`, `find_ellipse.f90`, `find_parabola.f90`, `find_hyperbola.f90`, `find_dXYUV4.f90`, `find_dXYUV_RKF.f90`, `Invariance_CPU.f90`, `Invariance_QPU.f90`, `sincos.c`, `Makefile`).
-* **`dim/`**: Direct Integration Method (`DIM`) GPU reference solver using a 6-stage, 5th-order Runge–Kutta–Fehlberg (`RKF`) method (`dim_3D.f90`, `rkf_kernel.cu`, `Invariance.f90`, `fortran_thunking.c`, `Makefile`).
+* **`dim/`**: Direct Integration Method (`DIM`) GPU reference solver using a 6-stage, 5th-order Runge–Kutta–Fehlberg (`RKF`) method (`dim_3D.f90`, `rkf_kernel.cu`, `Invariance.f90`, `Makefile`).
 * **`IC/`**: Initial condition generator (`bbb_maker_REV.f90`, `Makefile`).
 * **`OUT/`**: Output directory for initial conditions (`*.bbb`), direct integration baselines (`*.DIM`), and BIA results (`*.BIA`).
 
