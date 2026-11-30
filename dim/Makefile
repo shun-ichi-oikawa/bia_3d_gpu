@@ -12,7 +12,7 @@ GENCODE = \
 -gencode=arch=compute_75,code=sm_75 -gencode=arch=compute_75,code=compute_75 \
 -gencode=arch=compute_86,code=sm_86 -gencode=arch=compute_86,code=compute_86
 
-dim-cu: dim_3D.f90 Invariance.f90 rkf_kernel.o fortran_thunking.o Makefile
+dim-cu: dim_3D.f90 Invariant.f90 rkf_kernel.o fortran_thunking.o Makefile
 	$(FC) -o dim-cu dim_3D.f90 rkf_kernel.o fortran_thunking.o -lcudart -lstdc++
 
 rkf_kernel.o: rkf_kernel.cu Makefile
@@ -23,3 +23,4 @@ fortran_thunking.o: $(CUDA_PATH)/src/fortran_thunking.c Makefile
 
 clean:
 	rm -f dim-cu rkf_kernel.o fortran_thunking.o
+

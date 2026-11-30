@@ -25,8 +25,6 @@ PROGRAM DIM_3D
 		Y0(:) = YZ(:)
 		INIT = 1; X0 = 0
 		do i = 1, N_time; XE = TH * i
-!!			call RKF   (     NEQ ,     MOON_3D, X0,XE,Y0,INIT,RELERR,ABSERR,YN,ESTERR,NDE,IER,WK0,WK1,WK2,WK3,WK4)
-!!			call RKF_CU(     NEQ ,              X0,XE,Y0,INIT,RELERR,ABSERR,YN,ESTERR,NDE,IER,WK0,WK1,WK2,WK3,WK4)
 			call RKF_C (%VAL(NEQ),%VAL(eps_th), X0,XE,Y0,INIT,RELERR,ABSERR,YN,ESTERR,NDE,IER,WK0,WK1,WK2,WK3,WK4)
 			write(3,'(es23.16,6es24.16)') XE, YN(1:6)
 		end do; write(2) XE, YN(:)
@@ -36,8 +34,8 @@ PROGRAM DIM_3D
 		end if
 	end do
 	call cpu_time(ttt_); print '(a,f12.3,a)', 'CPU =', ttt_ - ttt0, ' sec'
-	call Invariance( N_p, 2 * eps_th, YZ, KEZ, PEZ, LxZ, LyZ, LzZ, UaZ, VaZ, WaZ, XaZ, YaZ, ZaZ )
-	call Invariance( N_p, 2 * eps_th, YN, KEN, PEN, LxN, LyN, LzN, UaN, VaN, WaN, XaN, YaN, ZaN )
+	call Invariant( N_p, 2 * eps_th, YZ, KEZ, PEZ, LxZ, LyZ, LzZ, UaZ, VaZ, WaZ, XaZ, YaZ, ZaZ )
+	call Invariant( N_p, 2 * eps_th, YN, KEN, PEN, LxN, LyN, LzN, UaN, VaN, WaN, XaN, YaN, ZaN )
 	print '(4x,6a24)',                'Ua',      'Va',      'Wa'
 	print '(a4,6es24.16)', 'ini:',     UaZ  ,       VaZ,     WaZ
 	print '(a4,6es24.16)', 'fin:', UaN      ,   VaN    , WaN
@@ -54,4 +52,4 @@ PROGRAM DIM_3D
 	print '(a4,6es24.16)', 'erA:', (KEN-KEZ)+(PEN-PEZ)
 	print '(a4,6es24.16)', 'erR:', (KEN+PEN)/(KEZ+PEZ)-1
 END PROGRAM DIM_3D
-include 'Invariance.f90'
+include 'Invariant.f90'
