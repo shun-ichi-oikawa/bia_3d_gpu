@@ -2,9 +2,9 @@ PROGRAM DIM_3D
 	IMPLICIT REAL*8 (A-H,K-M,O-Z)
 	integer, parameter :: NL = 5, N_calc_EXP = 0, N_time = 1
 	real(8), parameter :: time_end = 1
-	real(8), parameter :: RELERR = 0, ABSERR = 1d-16, TH = time_end / N_time
+	real(8), parameter :: R_err = 0, A_err = 1d-16, TH = time_end / N_time
 	integer, parameter :: N_P = ( 2 * NL + 1 )**3 + 1, NEQ = 6 * N_P, N_calc = 10**N_calc_EXP
-	real(8) YZ(NEQ), Y0(NEQ), YN(NEQ), ESTERR(NEQ), WK1(NEQ), WK2(NEQ), WK3(NEQ), WK4(NEQ,11)
+	real(8) arrayZ(NEQ),array0(NEQ),arrayN(NEQ), ESTERR(NEQ), w1(NEQ), w2(NEQ), w3(NEQ), w4(NEQ,11)
 !	common / E_  / eps_th; data eps_th /   3d-7 /
 	common / E_  / eps_th; data eps_th / - 3d-7 /
 	common / N_P_ZZ / NPP; data    NPP /   N_P  /
@@ -18,24 +18,24 @@ PROGRAM DIM_3D
   	open (3, file = '../OUT/DIM_10^' // cN_calc_EXP // '.' // cN_P )
 	call cpu_time(ttt0)
 	do j_calc = 0, N_calc - 1
-		read(1) YZ
+		read(1)arrayZ
 !		----------------------------------------------------------------------------------------------------
 !		原点に静止している粒子'1'に対して相対運動が放物線軌道となる粒子'2'の位置と速度
 !		----------------------------------------------------------------------------------------------------
-		Y0(:) = YZ(:)
-		INIT = 1; X0 = 0
+		Y0(:) =arrayZ(:)
+		init_flag = 1; X0 = 0
 		do i = 1, N_time; XE = TH * i
-			call RKF_C (%VAL(NEQ),%VAL(eps_th), X0,XE,Y0,INIT,RELERR,ABSERR,YN,ESTERR,NDE,IER,WK0,WK1,WK2,WK3,WK4)
-			write(3,'(es23.16,6es24.16)') XE, YN(1:6)
-		end do; write(2) XE, YN(:)
-!		write(3,'(f12.6,6es24.16)') time_end, YN(1:6)
+			call RKF_C (%VAL(NEQ),%VAL(eps_th), X0,XE,array0,init_flag,R_err,A_err,arrayN,ESTERR,NDE,IER,w0,w1,w2,w3,w4)
+			write(3,'(es23.16,6es24.16)') XE,arrayN(1:6)
+		end do; write(2) XE,arrayN(:)
+!		write(3,'(f12.6,6es24.16)') time_end,arrayN(1:6)
 		if ( mod( j_calc + 1, max( N_calc / 100, 100 ) ) == 0 ) then; call cpu_time(ttt_)
 			print '(i9,a,i9,2(f9.3,a))', j_calc+1, '/', N_calc, ttt_/60, ' min =', ttt_/3600, ' hours'
 		end if
 	end do
 	call cpu_time(ttt_); print '(a,f12.3,a)', 'CPU =', ttt_ - ttt0, ' sec'
-	call Invariant( N_p, 2 * eps_th, YZ, KEZ, PEZ, LxZ, LyZ, LzZ, UaZ, VaZ, WaZ, XaZ, YaZ, ZaZ )
-	call Invariant( N_p, 2 * eps_th, YN, KEN, PEN, LxN, LyN, LzN, UaN, VaN, WaN, XaN, YaN, ZaN )
+	call Invariant( N_p, 2 * eps_th,arrayZ, KEZ, PEZ, LxZ, LyZ, LzZ, UaZ, VaZ, WaZ, XaZ,arrayaZ, ZaZ )
+	call Invariant( N_p, 2 * eps_th,arrayN, KEN, PEN, LxN, LyN, LzN, UaN, VaN, WaN, XaN,arrayaN, ZaN )
 	print '(4x,6a24)',                'Ua',      'Va',      'Wa'
 	print '(a4,6es24.16)', 'ini:',     UaZ  ,       VaZ,     WaZ
 	print '(a4,6es24.16)', 'fin:', UaN      ,   VaN    , WaN
