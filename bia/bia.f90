@@ -1,15 +1,15 @@
 program BIA_3D
 !#define DEBUG
 	implicit real(8) (a-h, k-m, o-z)
-!  character*3 METHOD / 'RKF' /
-   character*3 METHOD / 'ALG' /
-!  character*3 PLATFM / 'CPU' /
-   character*3 PLATFM / 'GPU' /
+  character*3 METHOD / 'RKF' /
+!  character*3 METHOD / 'ALG' /
+ character*3 PLATFM / 'CPU' /
+! character*3 PLATFM / 'GPU' /
 	integer, parameter :: N_calc_EXP = 0
 !       integer, parameter :: N_calc_EXP = 2
 
 !	integer, parameter :: N_p =      2, NL =  0, N_end = N_p  ! N_end = N_p のとき、すべての粒子を解く
-!	integer, parameter :: N_p =     28, NL =  1, N_end = N_p  ! N_end = N_p のとき、すべての粒子を解く
+!	integer, parameter :: N_p =      5, NL =  1, N_end = N_p  ! N_end = N_p のとき、すべての粒子を解く
 !	integer, parameter :: N_p =     28, NL =  1, N_end =   1  ! N_end = N_p のとき、すべての粒子を解く
 !	integer, parameter :: N_p =    126, NL =  2, N_end = N_p  ! N_end = N_p のとき、すべての粒子を解く
 !	integer, parameter :: N_p =    344, NL =  3, N_end = N_p  ! N_end = N_p のとき、すべての粒子を解く
@@ -64,10 +64,10 @@ program BIA_3D
 		read (1)      ( X (i_p), Y (i_p), Z (i_p), U (i_p), V (i_p), W (i_p), i_p = 1, N_p )
 		call cpu_time(tta)
       if(i_calc==0) then
-		   call Invariance_GPU ( %VAL(N_p), %VAL(eps_th), X, Y, Z, U, V, W, &
+		   call Invariant_GPU ( %VAL(N_p), %VAL(eps_th), X, Y, Z, U, V, W, &
 				KEGini, PEGini, LxGini, LyGini, LzGini, UaGini, VaGini, WaGini, XaGini, YaGini, ZaGini )
 		   call cpu_time(ttb); print '(a,f12.3,a)', ' GPU ', ttb-tta, ' sec'
-		   call Invariance_CPU (      N_p ,      eps_th , X, Y, Z, U, V, W, &
+		   call Invariant_CPU (      N_p ,      eps_th , X, Y, Z, U, V, W, &
 				KE_ini, PE_ini, Lx_ini, Ly_ini, Lz_ini, Ua_ini, Va_ini, Wa_ini, Xa_ini, Ya_ini, Za_ini )
 		   call cpu_time(ttc)
 		   print '(a,5 a24   )', 'method', 'Xa', 'Ya', 'Za'
@@ -79,7 +79,7 @@ program BIA_3D
 		   print '(a,5es24.16)', 'FORT: ', KE_ini         , PE_ini         , KE_ini+PE_ini
 		   print '(a,5es24.16)', 'Rdif: ', KE_ini/KEGini-1, PE_ini/PEGini-1,(KE_ini+PE_ini)/(KEGini+PEGini)-1
 		   print '(a,f12.3,a)', ' CPU ', ttc-ttb, ' sec'
-		   call Invariance_QPU (      N_p ,      eps_th , X, Y, Z, U, V, W, &
+		   call Invariant_QPU (      N_p ,      eps_th , X, Y, Z, U, V, W, &
 				KEQini, PEQini, LxQini, LyQini, LzQini, UaQini, VaQini, WaQini, XaQini, YaQini, ZaQini )
 		   call cpu_time(ttd)
 		   print '(a,5 a24   )', 'method', 'Xa', 'Ya', 'Za'
@@ -227,11 +227,11 @@ program BIA_3D
 !
 !  ---------------------------------------------------------------------------------------------------
 if(i_calc==0) then
-	call Invariance_CPU( N_p, eps_th, XF, YF, ZF, UF, VF, WF, KE_fin, PE_fin, Lx_fin, Ly_fin, Lz_fin, &
-!	call Invariance_QPU( N_p, eps_th, XF, YF, ZF, UF, VF, WF, KE_fin, PE_fin, Lx_fin, Ly_fin, Lz_fin, &
+	call Invariant_CPU( N_p, eps_th, XF, YF, ZF, UF, VF, WF, KE_fin, PE_fin, Lx_fin, Ly_fin, Lz_fin, &
+!	call Invariant_QPU( N_p, eps_th, XF, YF, ZF, UF, VF, WF, KE_fin, PE_fin, Lx_fin, Ly_fin, Lz_fin, &
 	                          Ua_fin, Va_fin, Wa_fin, Xa_fin, Ya_fin, Za_fin )
-	call Invariance_CPU( N_p, eps_th, X , Y , Z , U , V , W , KE_end, PE_end, Lx_end, Ly_end, Lz_end, &
-!	call Invariance_QPU( N_p, eps_th, X , Y , Z , U , V , W , KE_end, PE_end, Lx_end, Ly_end, Lz_end, &
+	call Invariant_CPU( N_p, eps_th, X , Y , Z , U , V , W , KE_end, PE_end, Lx_end, Ly_end, Lz_end, &
+!	call Invariant_QPU( N_p, eps_th, X , Y , Z , U , V , W , KE_end, PE_end, Lx_end, Ly_end, Lz_end, &
 	                          Ua_end, Va_end, Wa_end, Xa_end, Ya_end, Za_end )
 !  ---------------------------------------------------------------------------------------------------
 	print '(a)', '------------------------------------------------------------------------------'
@@ -313,8 +313,8 @@ subroutine xyz_to_xi_eta_zeta( r, g, e_xi, e_eta, e_zeta, Y )
 	end subroutine vector
 end subroutine xyz_to_xi_eta_zeta
 !
-include 'Invariance_CPU.f90'
-include 'Invariance_QPU.f90'
+include 'Invariant_CPU.f90'
+include 'Invariant_QPU.f90'
 include 'find_dXYUV_RKF.f90'
 include 'find_hyperbola.f90'
 include 'find_parabola.f90'

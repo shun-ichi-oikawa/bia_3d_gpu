@@ -2,7 +2,7 @@
 
 __device__	__constant__ int    ITEMAX   = 100000;
 __device__	__constant__ double MINLIMIT = 1e-300, EPSMIN = 1e-15;
-__device__	__constant__ double RELERR = 0, ABSERR = 1e-16,
+__device__	__constant__ double RELERR = 0, ABSERR = 1e-14,
 	AL2d =    1e0 /    4, AL3d =     3e0 /     8, AL4d =    12e0 /    13, AL5d = 1e0, AL6d = 1e0 / 2,
 	B21d =    1e0 /    4, B31d =     3e0 /    32, B32d =     9e0 /    32,
 	B41d = 1932e0 / 2197, B42d = -7200e0 /  2197, B43d =  7296e0 /  2197,
@@ -71,13 +71,13 @@ void rkf_device( const double *YHZ, double *YHN )
 		for(int i = 0; i < 4; i++)
 		{	double ET = RELERR * ( fabs(YL0[i]) + fabs(YLN[i] ) ) / 2 + ABSERR;
 			// if ( ET  == 0 ) 	{ ier = 20000; break; }
-			if( ET < MINLIMIT )	{ ITER  = ITEMAX; /*err = 1;*/ }
+			if( ET < MINLIMIT )	{ ITER  = ITEMAX; break; /*err = 1;*/ }
 			else							{ ERRET = max(ERRET, fabs(ERR[i]) / ET);}
 		}
 		if	  ( ERRET >      1 )	// not successful, reduce timestep H
 		{	if( ERRET >= 59049 ) { H *= 0.1                  ;}
 			else							{ H *= 0.9 / pow(ERRET, 0.2);}
-			if( H <= EPSMIN )
+			if( H <= EPSMIN )   { ITER = ITEMAX; break; }
 			{	ITER = ITEMAX;
 				// ier = 30000; break;
 			}
@@ -95,9 +95,8 @@ void rkf_device( const double *YHZ, double *YHN )
 			FHSTEP( X, H, YH0, YHN, ERR, WK); //nde += 18;
 			//for( int i = 0; i < 4; i++ ) esterr[i] = ( YLN[i] - YHN[i] ) / 31;
 			for( int i = 0; i < 4; i++ ) { YL0[i] = YLN[i]; YH0[i] = YHN[i]; }
-			ITER = ITEMAX;
+			ITER = ITEMAX; break;
 			//ier = 0; break;
 		}
 	}
-	__syncthreads();
 }

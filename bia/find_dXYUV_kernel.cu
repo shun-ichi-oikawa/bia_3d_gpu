@@ -339,7 +339,7 @@ __device__ void ellipse ( double *YZ, double *YN )
 	double  tau_end = omega_a * time_end;
 	if ( DT == 0 )
 	{	error = 0;
-		YN = YZ;
+		YN[0] = YZ[0]; YN[1] = YZ[1]; YN[2] = YZ[2]; YN[3] = YZ[3];
 		return;
 	}
 	//ここでニュートン法を使ってxi_endをもとめる
@@ -514,7 +514,6 @@ void BIA_Device ( const int METHOD, const int i, double *RXYZUVW, double *dXYZUV
 		dXYZUVW[6*j+4] = ( dg_xi * e_xi[1] + dg_eta * e_eta[1]                       ) / 2; // ΔVij
 		dXYZUVW[6*j+5] = ( dg_xi * e_xi[2] + dg_eta * e_eta[2]                       ) / 2; // ΔWij
 	}
-	__syncthreads();
 }
 //
 //-----------------------------------------------------------------------------------------------------
@@ -531,6 +530,7 @@ extern "C" void find_dxyuv_kernel_
 {	int i = I - 1;  // I in FORTRAN i in C/CUDA
 	double *RXYZUVW_cu; cudaMalloc( (void **) &RXYZUVW_cu, 6 * N * sizeof( double) );
 	double *dXYZUVW_cu; cudaMalloc( (void **) &dXYZUVW_cu, 6 * N * sizeof( double) );
+	cudaMemset( dXYZUVW_cu, 0, 6 * N * sizeof( double) ); // ← ★この1行を追加（未初期化ゴミ値を完全ゼロ化）
 	cudaMemcpy( RXYZUVW_cu, RXYZUVW, 6 * N * sizeof(double), cudaMemcpyHostToDevice);
 	//
 	int GRIDS = ( N % BLOCKS == 0 ) ? N / BLOCKS : N / BLOCKS + 1;
