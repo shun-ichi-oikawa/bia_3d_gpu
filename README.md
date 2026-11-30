@@ -11,8 +11,8 @@ A 3D hybrid Fortran/CUDA solver for gravitational and electrostatic $N$-body sim
 `bia_3d_gpu` accelerates three-dimensional $N$-body simulations by decomposing pairwise interactions into analytical two-body Keplerian/Coulomb orbits (ALG: ellipse, parabola, hyperbola) or adaptive 6-stage, 5th-order Runge–Kutta–Fehlberg (RKF) integrations on NVIDIA GPUs in strict `FP64` precision.
 
 ### Repository Structure
-* **`bia/`**: Main Binary Interaction Approximation solver (`bia.f90`, `find_dXYUV_kernel.cu`, `bia-rkf.cu`, `invariance.cu`, `find_ellipse.f90`, `find_parabola.f90`, `find_hyperbola.f90`, `find_dXYUV4.f90`, `find_dXYUV_RKF.f90`, `Invariance_CPU.f90`, `Invariance_QPU.f90`, `sincos.c`, `Makefile`).
-* **`dim/`**: Direct Integration Method (`DIM`) GPU reference solver using a 6-stage, 5th-order Runge–Kutta–Fehlberg (`RKF`) method (`dim_3D.f90`, `rkf_kernel.cu`, `Invariance.f90`, `Makefile`).
+* **`bia/`**: Main Binary Interaction Approximation solver (`bia.f90`, `find_dXYUV_kernel.cu`, `bia-rkf.cu`, `invariance.cu`, `find_ellipse.f90`, `find_parabola.f90`, `find_hyperbola.f90`, `find_dXYUV4.f90`, `find_dXYUV_RKF.f90`, `Invariant_CPU.f90`, `Invariant_QPU.f90`, `sincos.c`, `Makefile`).
+* **`dim/`**: Direct Integration Method (`DIM`) GPU reference solver using a 6-stage, 5th-order Runge–Kutta–Fehlberg (`RKF`) method (`dim_3D.f90`, `rkf_kernel.cu`, `Invariant.f90`, `Makefile`).
 * **`IC/`**: Initial condition generator (`bbb_maker_REV.f90`, `Makefile`).
 * **`OUT/`**: Output directory for initial conditions (`*.bbb`), direct integration baselines (`*.DIM`), and BIA results (`*.BIA`).
 
@@ -44,7 +44,7 @@ Measured on **NVIDIA TITAN V** (Volta `sm_70`, 12 GB HBM2, CUDA 11.8):
 | **`bia` (`RKF` / `GPU` — Numerical)** | `0.293 s` | `0.766 s` | Adaptive Runge–Kutta–Fehlberg (GPU) |
 | **`bia` (`RKF` / `CPU` — Numerical)** | `1.934 s` | `2.413 s` | Adaptive Runge–Kutta–Fehlberg (CPU), position diff $\mathcal{O}(10^{-13})$ |
 
-*(Note: Total wall-clock time for `bia` includes initial condition loading and multi-precision invariance verification across GPU, CPU, and Quadruple-precision routines; for production runs, the analytical `ALG` / `GPU` mode offers the highest throughput and machine-epsilon agreement with `DIM`.)*
+*(Note: Total wall-clock time for `bia` includes initial condition loading and multi-precision invariant verification across GPU, CPU, and Quadruple-precision routines; for production runs, the analytical `ALG` / `GPU` mode offers the highest throughput and machine-epsilon agreement with `DIM`.)*
 
 ---
 
