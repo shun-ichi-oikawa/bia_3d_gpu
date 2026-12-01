@@ -25,6 +25,11 @@ PROGRAM DIM_3D
 		array0(:) =arrayZ(:)
 		init_flag = 1; X0 = 0
 		do i = 1, N_time; XE = TH * i
+! 6-stage, 5th-order Runge-Kutta-Fehlberg (RKF45) integration routine.
+! Reference:
+!   E. Fehlberg, "Low-Order Classical Runge-Kutta Formulas with Stepsize
+!   Control and Their Application to Some Heat Transfer Problems,"
+!   NASA Technical Report R-315 (1969).
 			call RKF_C (%VAL(NEQ),%VAL(eps_th), X0,XE,array0,init_flag,R_err,A_err,arrayN,ESTERR,NDE,IER,w0,w1,w2,w3,w4)
 			write(3,'(es23.16,6es24.16)') XE,arrayN(1:6)
 		end do; write(2) XE,arrayN(:)
