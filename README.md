@@ -8,7 +8,7 @@ A 3D hybrid Fortran/CUDA solver for gravitational and electrostatic $N$-body sim
 
 ## Overview
 
-`bia_3d_gpu` accelerates three-dimensional $N$-body simulations by decomposing pairwise interactions into analytical two-body Keplerian/Coulomb orbits (ALG: ellipse, parabola, hyperbola) or adaptive 6-stage, 5th-order Runge–Kutta–Fehlberg (RKF) integrations on NVIDIA GPUs in strict `FP64` precision.
+`bia_3d_gpu` accelerates three-dimensional $N$-body simulations by decomposing pairwise interactions into analytical two-body Keplerian/Coulomb orbits (ALG: ellipse, parabola, hyperbola) or adaptive 6-stage, 5th-order Runge–Kutta–Fehlberg (RKF) integrations [Fehlberg, 1969].  on NVIDIA GPUs in strict `FP64` precision.
 
 ### Repository Structure
 * **`bia/`**: Main Binary Interaction Approximation solver (`bia.f90`, `find_dXYUV_kernel.cu`, `bia-rkf.cu`, `invariant.cu`, `find_ellipse.f90`, `find_parabola.f90`, `find_hyperbola.f90`, `find_dXYUV4.f90`, `find_dXYUV_RKF.f90`, `Invariant_CPU.f90`, `Invariant_QPU.f90`, `sincos.c`, `Makefile`).
@@ -57,4 +57,6 @@ Measured on **NVIDIA TITAN V** (Volta `sm_70`, 12 GB HBM2, CUDA 11.8):
 - **Zenodo Archive (v1.0.0 — Legacy CUDA 4.2)**: DOI `10.5281/zenodo.24131822`
 - **License**: GNU General Public License v3.0 (GPL-3.0)
 
+## References
+- E. Fehlberg, *"Low-Order Classical Runge-Kutta Formulas with Stepsize Control and Their Application to Some Heat Transfer Problems,"* NASA Technical Report R-315, July 1969.
 
