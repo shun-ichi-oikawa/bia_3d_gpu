@@ -9,9 +9,12 @@ GENCODE = \
 
 NV = nvcc -O3 $(GENCODE)
 
+F90_INCS = find_ellipse.f90 find_parabola.f90 find_hyperbola.f90 \
+           find_dXYUV4.f90 find_dXYUV_RKF.f90 Invariant_CPU.f90 Invariant_QPU.f90
+
 OBJS = find_dXYUV_kernel.o invariant.o sincos.o
 
-bia: bia.f90 $(OBJS) Makefile
+bia: bia.f90 $(F90_INCS) $(OBJS) Makefile
 	$(FC) -o bia bia.f90 $(OBJS) -lcublas -lcudart -lstdc++
 
 find_dXYUV_kernel.o: find_dXYUV_kernel.cu bia-rkf.cu Makefile

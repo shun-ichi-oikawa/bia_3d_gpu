@@ -146,23 +146,26 @@ program BIA_3D
 !  				( xi, eta, zeta )系への変換 (r(1:3), g(1:3)) → ( YZ(1:2), 0, YZ(3:4), 0)
 					call xyz_to_xi_eta_zeta( r, g, e_xi, e_eta, e_zeta, YZ ) ! YZ: 相互作用前
 !  				----------------------------------------------------------------------------------
-					if		( METHOD == 'RKF' ) then      	! Runge-Kutta-Fehlberg
-						call find_dXYUV_RKF( eps_th, time_end, YZ, YN, error, IER ) ! 二次元プログラム流用
+					if		( METHOD == 'RKF' ) then      	! Runge-Kutta-Fehlberg (RKF45)
+						! Reference: E. Fehlberg, "Low-Order Classical Runge-Kutta Formulas with Stepsize
+						!            Control and Their Application to Some Heat Transfer Problems,"
+						!            NASA Technical Report R-315, July 1969.
+						call find_dXYUV_RKF( eps_th, time_end, YZ, YN, error, IER ) ! Two-body RKF45 solver
 						if	( abs(error) > ERR ) then
 						   write(88,'(i9,2i6,i4,es12.4)') i_calc, i, j, IER, error
 						   print    '(i9,2i6,i4,es12.4)', i_calc, i, j, IER, error
 						end if
-					else	! METHOD == 'ALG'            	! Exact with Newton-Raphson
-						r_ij = sqrt( r(1)**2 + r(2)**2 + r(3)**2 )                     ! 相対距離
-						E_ij =       g(1)**2 + g(2)**2 + g(3)**2 + 2 * eps_th / r_ij   ! 全エネルギ
-						if      (   E_ij >  0 ) then  ! 双曲線	hyperbola
+					else	! METHOD == 'ALG'            	! Exact analytical orbit with Newton-Raphson
+						r_ij = sqrt( r(1)**2 + r(2)**2 + r(3)**2 )                     ! Relative distance
+						E_ij =       g(1)**2 + g(2)**2 + g(3)**2 + 2 * eps_th / r_ij   ! Total two-body energy
+						if      (   E_ij >  0 ) then  ! Hyperbola
 							call find_hyperbola ( eps_th, time_end, YZ, YN, error, ERR,     ITR, IR, IER )
-						else if (   E_ij == 0 ) then  ! 放物線	parabola
+						else if (   E_ij == 0 ) then  ! Parabola
 							call find_parabola  ( eps_th, time_end, YZ, YN, error                        )
-						else if (   E_ij <  0 ) then  ! 楕　円	ellipse
+						else if (   E_ij <  0 ) then  ! Ellipse
 							call find_ellipse   ( eps_th, time_end, YZ, YN, error, ERR,     ITR, IR, IER )
 						else
-							stop                       ! ここには絶対に来ることはない。
+							stop                       ! Unreachable branch (NaN energy guard)
 						end if
 						if ( abs(error) > ERR ) then
 							write(99,'(i9,2i6,2i4,2es12.4)') i_calc, i, j, IER, IR, theta_0/pi, error; IER = 0
