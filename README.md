@@ -60,14 +60,8 @@ Measured on **NVIDIA TITAN V** (Volta `sm_70`, 12 GB HBM2, CUDA 11.8):
 ## References
 
 ### Binary Interaction Approximation (BIA) Method
-## References
 
-### Binary Interaction Approximation (BIA) Method
 1. S. Oikawa, "A force evaluation free method to N-body problems: Binary interaction approximation," *Communications in Nonlinear Science and Numerical Simulation*, **32**, 273–284 (2016). DOI: [10.1016/j.cnsns.2015.08.021](https://doi.org/10.1016/j.cnsns.2015.08.021)
-2. S. Oikawa and T. Kamei, "Accuracy Assurance in Binary Interaction Approximation for N-Body Problems II," *Plasma and Fusion Research*, **8**, 2401091 (2013). DOI: [10.1585/pfr.8.2401091](https://doi.org)
-3. S. Oikawa, M. Goto, K. Haruta, and T. Kamei, "Accuracy Assurance in Binary Interaction Approximation for N-Body Problems," *Plasma and Fusion Research*, **7**, 2401103 (2012). DOI: [10.1585/pfr.7.2401103](https://doi.org)
-4. S. Oikawa and H. Funasaka, "Binary Interaction Approximation to N-Body Problems," *Plasma and Fusion Research*, **5**, S1051 (2010). DOI: [10.1585/pfr.5.S1051](https://doi.org)
-
 2. S. Oikawa and T. Kamei, "Accuracy Assurance in Binary Interaction Approximation for N-Body Problems II," *Plasma and Fusion Research*, **8**, 2401091 (2013). DOI: [10.1585/pfr.8.2401091](https://doi.org)
 3. S. Oikawa, M. Goto, K. Haruta, and T. Kamei, "Accuracy Assurance in Binary Interaction Approximation for N-Body Problems," *Plasma and Fusion Research*, **7**, 2401103 (2012). DOI: [10.1585/pfr.7.2401103](https://doi.org)
 4. S. Oikawa and H. Funasaka, "Binary Interaction Approximation to N-Body Problems," *Plasma and Fusion Research*, **5**, S1051 (2010). DOI: [10.1585/pfr.5.S1051](https://doi.org)
