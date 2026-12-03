@@ -58,5 +58,12 @@ Measured on **NVIDIA TITAN V** (Volta `sm_70`, 12 GB HBM2, CUDA 11.8):
 - **License**: GNU General Public License v3.0 (GPL-3.0)
 
 ## References
-- E. Fehlberg, *"Low-Order Classical Runge-Kutta Formulas with Stepsize Control and Their Application to Some Heat Transfer Problems,"* NASA Technical Report R-315, July 1969.
 
+### Binary Interaction Approximation (BIA) Method
+1. S. Oikawa, "A force evaluation free method to N-body problems: Binary interaction approximation," *Communications in Nonlinear Science and Numerical Simulation*, **32**, 273–284 (2016).
+2. S. Oikawa and T. Kamei, "Accuracy Assurance in Binary Interaction Approximation for N-Body Problems II," *Plasma and Fusion Research*, **8**, 2401091 (2013). DOI: [10.1585/pfr.8.2401091](https://doi.org)
+3. S. Oikawa, M. Goto, K. Haruta, and T. Kamei, "Accuracy Assurance in Binary Interaction Approximation for N-Body Problems," *Plasma and Fusion Research*, **7**, 2401103 (2012). DOI: [10.1585/pfr.7.2401103](https://doi.org)
+4. S. Oikawa and H. Funasaka, "Binary Interaction Approximation to N-Body Problems," *Plasma and Fusion Research*, **5**, S1051 (2010). DOI: [10.1585/pfr.5.S1051](https://doi.org)
+
+### Numerical Integration Algorithm (RKF45) *(※ bia_3d_gpu のみ)*
+* E. Fehlberg, "Low-Order Classical Runge-Kutta Formulas with Stepsize Control and Their Application to Some Heat Transfer Problems," NASA Technical Report R-315, July 1969.
