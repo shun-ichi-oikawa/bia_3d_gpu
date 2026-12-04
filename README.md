@@ -66,5 +66,5 @@ Measured on **NVIDIA TITAN V** (Volta `sm_70`, 12 GB HBM2, CUDA 11.8):
 3. S. Oikawa, M. Goto, K. Haruta, and T. Kamei, "Accuracy Assurance in Binary Interaction Approximation for N-Body Problems," *Plasma and Fusion Research*, **7**, 2401103 (2012). DOI: [10.1585/pfr.7.2401103](https://doi.org)
 4. S. Oikawa and H. Funasaka, "Binary Interaction Approximation to N-Body Problems," *Plasma and Fusion Research*, **5**, S1051 (2010). DOI: [10.1585/pfr.5.S1051](https://doi.org)
 
-### Numerical Integration Algorithm (RKF45) *(※ bia_3d_gpu のみ)*
+### Numerical Integration Algorithm (RKF45)
 * E. Fehlberg, "Low-Order Classical Runge-Kutta Formulas with Stepsize Control and Their Application to Some Heat Transfer Problems," NASA Technical Report R-315, July 1969.
